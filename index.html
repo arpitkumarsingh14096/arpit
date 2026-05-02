@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arpit Kumar Singh</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --card: #111118;
+    --border: #1e1e2e;
+    --accent: #00e5ff;
+    --accent2: #ff6b6b;
+    --text: #f0f0f8;
+    --muted: #6b6b88;
+    --glow: 0 0 40px rgba(0,229,255,0.15);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow-x: hidden;
+  }
+
+  /* animated grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    animation: fadeUp 0.8s cubic-bezier(.16,1,.3,1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* top tag */
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tag::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(0,229,255,0.4); }
+    50% { opacity: 0.8; transform: scale(1.2); box-shadow: 0 0 0 6px rgba(0,229,255,0); }
+  }
+
+  /* main card */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 32px;
+    box-shadow: var(--glow), 0 40px 80px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .name {
+    font-size: clamp(28px, 7vw, 36px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .name span { color: var(--accent); }
+
+  .role {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .university {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .university strong { color: var(--text); font-weight: 700; }
+
+  /* stats row */
+  .stats {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .stat { flex: 1; }
+  .stat-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* buttons */
+  .buttons { display: flex; flex-direction: column; gap: 14px; }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn:active { transform: scale(0.97); }
+
+  .btn-linkedin {
+    background: linear-gradient(135deg, #0077B5 0%, #004e8c 100%);
+    color: #fff;
+    box-shadow: 0 8px 30px rgba(0,119,181,0.35);
+  }
+  .btn-linkedin:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,119,181,0.5);
+  }
+
+  .btn-resume {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+  .btn-resume:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #1e1e38 0%, #1a2545 100%);
+    border-color: var(--accent);
+    box-shadow: 0 12px 40px rgba(0,229,255,0.1);
+  }
+
+  .btn-left { display: flex; align-items: center; gap: 12px; }
+  .btn-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .btn-linkedin .btn-icon { background: rgba(255,255,255,0.15); }
+  .btn-resume .btn-icon { background: rgba(0,229,255,0.1); }
+
+  .btn-label { font-size: 15px; font-weight: 700; }
+  .btn-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    opacity: 0.65;
+    font-weight: 400;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .arrow { font-size: 18px; opacity: 0.6; }
+
+  /* skills chips */
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: rgba(0,229,255,0.06);
+    border: 1px solid rgba(0,229,255,0.12);
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* footer */
+  .footer {
+    margin-top: 20px;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="tag">nfc · tap to connect</div>
+
+  <div class="card">
+    <div class="name">Arpit Kumar<br><span>Singh</span></div>
+    <div class="role">B.E. (Hons.) CSE · AI & ML</div>
+    <div class="university"><strong>Chandigarh University</strong> · Mohali</div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-value">97.95</div>
+        <div class="stat-label">JEE Percentile</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">8.57</div>
+        <div class="stat-label">CGPA</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">75%</div>
+        <div class="stat-label">Merit Scholarship</div>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <a class="btn btn-linkedin" href="https://www.linkedin.com/in/arpit-kumar-singh-7021a8378/" target="_blank" rel="noopener">
+        <div class="btn-left">
+          <div class="btn-icon">in</div>
+          <div>
+            <div class="btn-label">LinkedIn Profile</div>
+            <span class="btn-sub">Connect with me</span>
+          </div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+
+      <a class="btn btn-resume" href="https://docs.google.com/document/d/1qGca-wgbfLdrFMSSIEO-ybdhKfttcHyr/export?format=pdf" target="_blank" rel="noopener" id="resumeBtn">
+        <div class="btn-left">
+          <div class="btn-icon">📄</div>
+          <div>
+            <div class="btn-label">View Resume</div>
+            <span class="btn-sub">Download PDF</span>
+          </div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+    </div>
+
+    <div class="skills">
+      <span class="chip">C / C++</span>
+      <span class="chip">DSA</span>
+      <span class="chip">AI & ML</span>
+      <span class="chip">JavaScript</span>
+      <span class="chip">HTML/CSS</span>
+      <span class="chip">Azure AI-900</span>
+      <span class="chip">Chess ELO+</span>
+    </div>
+  </div>
+
+  <div class="footer">arpitkumarsingh14092006@gmail.com</div>
+</div>
+</body>
+</html>
